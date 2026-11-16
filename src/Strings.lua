@@ -280,6 +280,7 @@ LuckyActionbars.Strings = {
             [3] = "Action Bar 4",
             [4] = "Action Bar 5",
             [5] = "Action Bar 3",
+            [6] = "Action Bar 2",
             [7] = "Action Bar 9",
             [8] = "Action Bar 10",
             [9] = "Action Bar 11",

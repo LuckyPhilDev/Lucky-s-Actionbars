@@ -29,7 +29,7 @@ local BARS = {
     { frame = "MultiBar6", buttons = "MultiBar6Button", command = "MULTIACTIONBAR6BUTTON", homePage = 14 },
     { frame = "MultiBar7", buttons = "MultiBar7Button", command = "MULTIACTIONBAR7BUTTON", homePage = 15 },
 }
-local PAGEABLE = { 1, 2, 3, 4, 5, 7, 8, 9, 10, 13, 14, 15 }
+local PAGEABLE = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 14, 15 }
 local BUTTON_COUNT = 12
 local MODIFIER_PREFIXES = { "ALT-", "CTRL-", "SHIFT-", "META-" }
 

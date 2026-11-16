@@ -60,6 +60,31 @@ boundKeys.ACTIONBUTTON1 = { "1", "SHIFT-F" }
 boundKeys.ACTIONBUTTON2 = { "2" }
 
 Paging:Init(db)
+dofile(root .. "src/Strings.lua")
+dofile(root .. "src/features/PagingFlyout.lua")
+local function upvalue(fn, name)
+    for i = 1, 100 do
+        local key, value = debug.getupvalue(fn, i)
+        if not key then break end
+        if key == name then return value end
+    end
+end
+local createRow = upvalue(LuckyActionbars.PagingFlyout.Init, "CreateRow")
+local setupMenu = upvalue(createRow, "SetupMenu")
+local builder
+setupMenu({ Dropdown = { SetupMenu = function(_, fn) builder = fn end } })
+local function menu(number)
+    debug.setupvalue(builder, 1, number)
+    local labels = {}
+    builder(nil, { CreateRadio = function(_, label) labels[#labels + 1] = label end })
+    return table.concat(labels, "|")
+end
+check(menu(1):find("Action Bar 2", 1, true), "Action Bar 1 can page to Action Bar 2")
+check(not menu(2):find("Action Bar 2", 1, true), "Action Bar 2 does not offer its own home page")
+check(menu(1):find("Action Bar 1, page 2|Action Bar 2|Action Bar 3", 1, true), "destinations follow bar order")
+Paging:SetPage(1, "ALT", 6)
+check(drivers[headers[1]]:find("%[mod:alt%] 6"), "Action Bar 2's page can be applied")
+Paging:SetPage(1, "ALT", 0)
 local bar1, bar2 = headers[1], headers[2]
 local BAR1_OVERRIDES = "[overridebar] override; [vehicleui] vehicle; [possessbar] possess; [shapeshift] shapeshift; [petbattle] 0"
 local BAR1_PAGES = "[bar:2] 2; [bar:3] 3; [bar:4] 4; [bar:5] 5; [bar:6] 6; "

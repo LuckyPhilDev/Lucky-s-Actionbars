@@ -10,7 +10,7 @@ local rows = {}
 local barNumber
 
 -- Pages in the order of the bars that show them, so the menu reads Action Bar 1 to 12.
-local PAGE_ORDER = { 1, 2, 5, 3, 4, 13, 14, 15, 7, 8, 9, 10 }
+local PAGE_ORDER = { 1, 2, 6, 5, 3, 4, 13, 14, 15, 7, 8, 9, 10 }
 
 local function PageValues(number)
     local S = LuckyActionbars.Strings.settings
