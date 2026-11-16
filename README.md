@@ -41,7 +41,7 @@ Four extra bars that show pages 7 to 10, and look and behave like the rest of yo
 Turn one bar into several. Hold a modifier and a bar swaps to another page, then swaps back when you let go.
 
 - **Any of Action Bars 1 to 8**: select a bar in Edit Mode and open its Paging panel to pick a page for Ctrl, Alt, Shift, Ctrl+Shift, Ctrl+Alt, Alt+Shift or a friendly target. Releasing the key returns the bar to its own page, including stance, form and stealth pages on Action Bar 1.
-- **Any spare page**: page a bar to Action Bar 1's second page, to the contents of another bar, or to a form page your class does not use.
+- **Any spare page**: page a bar to Action Bar 1's second page, to the contents of another bar (including Action Bar 2), or to a form page your class does not use. A bar's own home page is not listed.
 - **Keybinds follow the page**: while a modifier is held, a paged bar's keys press its paged buttons. Any modifier key you have already bound to something else is left alone.
 - **Form paging**: druids can page Action Bars 2 to 8 in Cat, Bear or Moonkin Form, and rogues while stealthed.
 
