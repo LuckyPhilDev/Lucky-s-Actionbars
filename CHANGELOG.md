@@ -1,3 +1,8 @@
+## [Unreleased]
+
+### Fixed
+- Action Bar 2 is available as a paging destination for other bars.
+
 ## [0.6.0] - 2026-11-14
 
 ### Added
