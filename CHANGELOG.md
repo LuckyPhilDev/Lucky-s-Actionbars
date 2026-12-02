@@ -1,4 +1,7 @@
-## [Unreleased]
+## [0.6.1] - 2026-12-02
+
+### Improved
+- **Patch 12.1.7** Updated for the new game patch, so the addon loads without being flagged out of date.
 
 ### Fixed
 - Action Bar 2 is available as a paging destination for other bars.
