@@ -1,3 +1,8 @@
+## [Unreleased]
+
+### Fixed
+- Holding Shift on a bar paged with Shift now presses that bar's buttons with Shift+1 to 6, instead of Blizzard's Action Page keys switching Action Bar 1 to another page until you switched it back.
+
 ## [0.6.1] - 2026-12-02
 
 ### Improved

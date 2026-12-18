@@ -126,6 +126,13 @@ local function BuildConditions(number, active)
     return table.concat(parts, "; ")
 end
 
+-- Blizzard binds Shift+1 to 6 to Action Page by default, which would switch bar 1's page for good
+-- instead of pressing the paged button.
+local function IsFreeForPaging(key)
+    local action = GetBindingAction(key)
+    return action == "" or action:find("^ACTIONPAGE%d") ~= nil
+end
+
 -- Holding a modifier turns "1" into "CTRL-1", so mirror each paged bar's keys onto their modified twins.
 local function AddModifierBindings(wanted, signature, bar, active)
     for _, entry in ipairs(active) do
@@ -135,7 +142,7 @@ local function AddModifierBindings(wanted, signature, bar, active)
                 local command = bar.command .. i
                 for _, key in ipairs({ GetBindingKey(command) }) do
                     local modifiedKey = keyPrefix .. key
-                    if not HasModifier(key) and GetBindingAction(modifiedKey) == "" then
+                    if not HasModifier(key) and IsFreeForPaging(modifiedKey) then
                         wanted[#wanted + 1] = { modifiedKey, command }
                         signature[#signature + 1] = modifiedKey .. command
                     end
