@@ -48,14 +48,16 @@ check(DominosPage(12) == 13 and DominosPage(14) == 15, "Dominos skips page 12")
 check(DominosPage(1 + 10) == 11 and DominosPage(10 + 5) == 1, "a paging offset wraps past the last bar")
 
 local slots, cursor = {}, nil
-function HasAction(slot) return slots[slot] ~= nil end
+C_ActionBar = {
+    HasAction = function(slot) return slots[slot] ~= nil end,
+    GetActionText = function() end,
+}
 function PickupAction(slot) slots[slot], cursor = cursor, slots[slot] end
 local refused = {}
 function PlaceAction(slot) if not refused[slot] then slots[slot], cursor = cursor, slots[slot] end end
 function GetCursorInfo() return cursor end
 function ClearCursor() cursor = nil end
 function GetActionInfo(slot) return slots[slot] and "spell", slots[slot] end
-function GetActionText() end
 C_Spell = { GetSpellName = function(id) return id end }
 LuckyLog = { New = function() return function() end end }
 StaticPopupDialogs = {}

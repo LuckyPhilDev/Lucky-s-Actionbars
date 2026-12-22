@@ -1,4 +1,4 @@
--- luacheck: globals hooksecurefunc CreateFrame GetActionInfo ClearCursor PickupAction PlaceAction IsPlayerSpell InCombatLockdown C_Spell
+-- luacheck: globals hooksecurefunc CreateFrame GetActionInfo ClearCursor PickupAction PlaceAction C_SpellBook InCombatLockdown C_Spell
 -- luacheck: globals GetCursorInfo LuckyLog
 
 local script = arg[0]:gsub("\\", "/")
@@ -27,7 +27,7 @@ function GetActionInfo(slot) local a = bars[slot]; if a then return "spell", a e
 function ClearCursor() cursor = nil end
 function PickupAction(slot) cursor, bars[slot] = bars[slot], nil end
 function PlaceAction(slot) cursor, bars[slot] = bars[slot], cursor end
-function IsPlayerSpell(id) return known[id] end
+C_SpellBook = { IsSpellKnown = function(id) return known[id] end }
 function InCombatLockdown() return inCombat end
 local hooks = {}
 function hooksecurefunc(name, fn) hooks[name] = fn end

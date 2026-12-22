@@ -118,7 +118,7 @@ end
 
 local function IsPageEmpty(page)
     for index = 1, BUTTON_COUNT do
-        if HasAction((page - 1) * BUTTON_COUNT + index) then
+        if C_ActionBar.HasAction((page - 1) * BUTTON_COUNT + index) then
             return false
         end
     end
@@ -130,7 +130,7 @@ local function DescribeSlot(slot)
     if not kind then
         return "empty"
     end
-    local name = kind == "spell" and C_Spell.GetSpellName(id) or GetActionText(slot)
+    local name = kind == "spell" and C_Spell.GetSpellName(id) or C_ActionBar.GetActionText(slot)
     return ("%s %s"):format(kind, name or tostring(id))
 end
 
@@ -142,15 +142,15 @@ local function MoveAction(from, to)
     if GetCursorInfo() then
         PlaceAction(from)
     end
-    return HasAction(to) and not HasAction(from)
+    return C_ActionBar.HasAction(to) and not C_ActionBar.HasAction(from)
 end
 
 local function SwapSlots(x, y, spare)
-    if HasAction(x) and HasAction(y) then
+    if C_ActionBar.HasAction(x) and C_ActionBar.HasAction(y) then
         return MoveAction(x, spare) and MoveAction(y, x) and MoveAction(spare, y)
-    elseif HasAction(x) then
+    elseif C_ActionBar.HasAction(x) then
         return MoveAction(x, y)
-    elseif HasAction(y) then
+    elseif C_ActionBar.HasAction(y) then
         return MoveAction(y, x)
     end
     return true
@@ -162,7 +162,7 @@ local function SpareSlot(a, b)
         if page ~= a and page ~= b and page ~= 11 and page ~= 12 then
             for index = 1, BUTTON_COUNT do
                 local slot = (page - 1) * BUTTON_COUNT + index
-                if not HasAction(slot) then
+                if not C_ActionBar.HasAction(slot) then
                     return slot
                 end
             end

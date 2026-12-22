@@ -1,3 +1,8 @@
+## [Unreleased]
+
+### Fixed
+- **Blizzard's old functions** No longer relies on game functions Blizzard has retired, so importing bars and the skyriding bar work for players who have the old-addon fallbacks switched off, and will keep working when Blizzard removes them.
+
 ## [0.6.1] - 2026-12-02
 
 ### Improved
