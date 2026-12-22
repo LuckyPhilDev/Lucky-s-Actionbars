@@ -1,6 +1,8 @@
 ## [Unreleased]
 
 ### Fixed
+- **Undoing an import** If moving your spells stopped partway, Undo and Reverse now put back only the slots that had moved. They used to swap the rest of the page as well, which left spells on the wrong bar.
+- **Unhide all micro buttons** No longer fails when a button you had hidden was removed by a game patch.
 - **Blizzard's old functions** No longer relies on game functions Blizzard has retired, so importing bars and the skyriding bar work for players who have the old-addon fallbacks switched off, and will keep working when Blizzard removes them.
 
 ## [0.6.1] - 2026-12-02

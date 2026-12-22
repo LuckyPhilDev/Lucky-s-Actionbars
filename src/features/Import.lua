@@ -147,7 +147,13 @@ end
 
 local function SwapSlots(x, y, spare)
     if C_ActionBar.HasAction(x) and C_ActionBar.HasAction(y) then
-        return MoveAction(x, spare) and MoveAction(y, x) and MoveAction(spare, y)
+        if not MoveAction(x, spare) then
+            return false
+        elseif not MoveAction(y, x) then
+            MoveAction(spare, x)
+            return false
+        end
+        return MoveAction(spare, y)
     elseif C_ActionBar.HasAction(x) then
         return MoveAction(x, y)
     elseif C_ActionBar.HasAction(y) then
@@ -170,16 +176,23 @@ local function SpareSlot(a, b)
     end
 end
 
--- Swapping, never overwriting, so running it again puts everything back. Stops at the first
--- slot that doesn't swap cleanly rather than carry on moving things.
-local function SwapPages(a, b)
+-- Swapping, never overwriting, so running it again over the same slots puts everything back. Stops at
+-- the first slot that doesn't swap cleanly rather than carry on moving things. `swap` is { page, page,
+-- how many slots are swapped }, kept up to date so a swap that stopped partway undoes only what it did.
+local function SwapPages(swap, undo)
+    local a, b = swap[1], swap[2]
     ClearCursor()
     local spare = SpareSlot(a, b)
     if not spare then
         Log("no empty slot to swap pages %d and %d through", a, b)
         return false
     end
-    for index = 1, BUTTON_COUNT do
+    -- Earlier versions saved no count, only whole pages.
+    local first, last, step = 1, BUTTON_COUNT, 1
+    if undo then
+        first, last, step = swap[3] or BUTTON_COUNT, 1, -1
+    end
+    for index = first, last, step do
         local x, y = (a - 1) * BUTTON_COUNT + index, (b - 1) * BUTTON_COUNT + index
         local wasX, wasY = DescribeSlot(x), DescribeSlot(y)
         local ok = SwapSlots(x, y, spare)
@@ -190,6 +203,7 @@ local function SwapPages(a, b)
         if not ok then
             return false
         end
+        swap[3] = undo and index - 1 or index
     end
     return true
 end
@@ -210,7 +224,7 @@ end
 local function UndoSwaps()
     local swaps = charDb.importSwaps or {}
     for index = #swaps, 1, -1 do
-        if not SwapPages(swaps[index][1], swaps[index][2]) then
+        if not SwapPages(swaps[index], true) then
             return false
         end
         swaps[index] = nil
@@ -287,10 +301,10 @@ local function MovePages(taken, report)
         if bar and bar.page ~= target then
             local from = location[bar.page] or bar.page
             local displaced = holder[target] or target
-            local ok = SwapPages(from, target)
-            swaps[#swaps + 1] = { from, target }
+            local swap = { from, target, 0 }
+            swaps[#swaps + 1] = swap
             charDb.importSwaps = swaps
-            if not ok then
+            if not SwapPages(swap) then
                 return nil
             end
             location[bar.page], location[displaced] = target, from
