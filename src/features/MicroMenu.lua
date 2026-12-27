@@ -60,7 +60,9 @@ end
 
 function LuckyActionbars.MicroMenu:UnhideAll()
     for name in pairs(db.hiddenMicroButtons) do
-        _G[name]:SetParent(MicroMenu)
+        if _G[name] then
+            _G[name]:SetParent(MicroMenu)
+        end
     end
     wipe(db.hiddenMicroButtons)
     Relayout()

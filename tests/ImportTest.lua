@@ -48,14 +48,17 @@ check(DominosPage(12) == 13 and DominosPage(14) == 15, "Dominos skips page 12")
 check(DominosPage(1 + 10) == 11 and DominosPage(10 + 5) == 1, "a paging offset wraps past the last bar")
 
 local slots, cursor = {}, nil
-function HasAction(slot) return slots[slot] ~= nil end
-function PickupAction(slot) slots[slot], cursor = cursor, slots[slot] end
+C_ActionBar = {
+    HasAction = function(slot) return slots[slot] ~= nil end,
+    GetActionText = function() end,
+}
+local fixed = {}
+function PickupAction(slot) if not fixed[slot] then slots[slot], cursor = cursor, slots[slot] end end
 local refused = {}
 function PlaceAction(slot) if not refused[slot] then slots[slot], cursor = cursor, slots[slot] end end
 function GetCursorInfo() return cursor end
 function ClearCursor() cursor = nil end
 function GetActionInfo(slot) return slots[slot] and "spell", slots[slot] end
-function GetActionText() end
 C_Spell = { GetSpellName = function(id) return id end }
 LuckyLog = { New = function() return function() end end }
 StaticPopupDialogs = {}
@@ -95,5 +98,38 @@ refused[(5 - 1) * 12 + 1] = true
 check(LuckyActionbars.Import.MovePages(taken, function() end) == nil, "a slot that won't take its action stops the moves")
 check(Count() == before and cursor == nil, "a refused placement puts the action back rather than dropping it")
 refused = {}
+
+-- A swap that stops partway has only moved the slots before it, so undoing it must leave the rest alone.
+local function Fill()
+    slots, cursor = {}, nil
+    for page = 1, 10 do
+        for index = 1, 4 do slots[(page - 1) * 12 + index] = ("page%d-%d"):format(page, index) end
+    end
+end
+local function Unchanged()
+    for page = 1, 10 do
+        for index = 1, 4 do
+            if slots[(page - 1) * 12 + index] ~= ("page%d-%d"):format(page, index) then return false end
+        end
+    end
+    return Count() == 40
+end
+local moves = { [3] = { page = 3, label = "b3" } }
+for _, stuck in ipairs({ { (5 - 1) * 12 + 3, "the page moved to" }, { (3 - 1) * 12 + 3, "the page moved from" } }) do
+    Fill()
+    fixed[stuck[1]] = true
+    check(LuckyActionbars.Import.MovePages(moves, function() end) == nil, "a stuck slot on " .. stuck[2] .. " stops the move")
+    LuckyActionbars.Import:Undo()
+    check(Unchanged(), "undoing a move stopped on " .. stuck[2] .. " puts every slot back")
+    check(charDb.importSwaps == nil, "and leaves nothing on record")
+    fixed = {}
+end
+
+-- Earlier versions saved a whole page swap without saying how far it got.
+Fill()
+LuckyActionbars.Import.MovePages(moves, function() end)
+charDb.importSwaps = { { 3, 5 } }
+LuckyActionbars.Import:Undo()
+check(Unchanged(), "a swap saved by an earlier version still undoes")
 
 print(("ImportTest: %d/%d assertions passed"):format(passed, tests))

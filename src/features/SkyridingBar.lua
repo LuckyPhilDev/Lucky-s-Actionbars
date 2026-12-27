@@ -37,7 +37,7 @@ local function RecordSlot(slot)
         return
     end
     local wanted, current = db.skyridingBar[slot], SkyridingSpellIn(slot)
-    if current or (wanted and IsPlayerSpell(wanted)) then
+    if current or (wanted and C_SpellBook.IsSpellKnown(wanted)) then
         if wanted ~= current then
             Log("Skyriding: saved slot %d as %s, was %s", slot, SpellName(current), SpellName(wanted))
         end
@@ -47,7 +47,7 @@ end
 
 -- A slot wanting a spell this character can't learn already matches, since applying can't change it.
 local function NeedsChange(wanted, current)
-    return wanted ~= current and (current ~= nil or IsPlayerSpell(wanted))
+    return wanted ~= current and (current ~= nil or C_SpellBook.IsSpellKnown(wanted))
 end
 
 local function LayoutMatches()
@@ -74,7 +74,7 @@ local function Apply()
         local wanted, current = db.skyridingBar[slot], SkyridingSpellIn(slot)
         if NeedsChange(wanted, current) then
             Log("Skyriding: applying slot %d, %s replaces %s", slot, SpellName(wanted), SpellName(current))
-            if wanted and IsPlayerSpell(wanted) then
+            if wanted and C_SpellBook.IsSpellKnown(wanted) then
                 C_Spell.PickupSpell(wanted)
                 PlaceAction(slot)
             elseif current then
