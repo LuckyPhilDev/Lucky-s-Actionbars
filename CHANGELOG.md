@@ -1,7 +1,7 @@
-## [Unreleased]
+## [0.6.2] - 2026-12-27
 
 ### Fixed
-- Holding Shift on a bar paged with Shift now presses that bar's buttons with Shift+1 to 6, instead of Blizzard's Action Page keys switching Action Bar 1 to another page until you switched it back.
+- Holding Shift on a bar paged with Shift now presses that bar's buttons with Shift+1 to 6, instead of Blizzard's Action Page keys switching Action Bar 1 to another page until you switched it back. (Thanks for the report user_f81pekp2jzipatxr19614)
 - Undo and Reverse for a bar import that stopped partway now put back only the slots that had moved. They used to swap the rest of the page as well, which left spells on the wrong bar.
 - Unhiding all micro buttons no longer fails when a button you had hidden was removed by a game patch.
 - Importing bars and the skyriding bar now work with the game's fallbacks for outdated addons switched off.
